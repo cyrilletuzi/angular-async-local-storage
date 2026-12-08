@@ -28,6 +28,7 @@ module.exports = defineConfig(
       angularModern.configs.recommended,
       angularModern.configs.disableNoDeprecatedDuplicates,
       angularModern.configs.disableStrictStandaloneDuplicates,
+      angularModern.configs.disableAngularEslintTsDuplicates,
     ],
     rules: {
       // Prefixes
@@ -141,13 +142,6 @@ module.exports = defineConfig(
           { from: "lib", name: ["IDBOpenDBRequest"] },
         ],
       }],
-      // Disable recommended Angular ESLint rules already managed by other rules
-      "@angular-eslint/contextual-lifecycle": "off",
-      "@angular-eslint/no-empty-lifecycle-method": "off",
-      "@angular-eslint/prefer-on-push-component-change-detection": "off",
-      "@angular-eslint/prefer-inject": "off",
-      "@angular-eslint/prefer-standalone": "off",
-      "@angular-eslint/use-lifecycle-interface": "off",
       // More Angular ESLint rules
       "@angular-eslint/computed-must-return": "error",
       "@angular-eslint/consistent-component-styles": "error",
