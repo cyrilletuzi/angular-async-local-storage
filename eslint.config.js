@@ -52,6 +52,7 @@ module.exports = defineConfig(
       "prefer-object-has-own": "error", // ES2022+
       "prefer-object-spread": "error",
       "object-shorthand": "error",
+      "@typescript-eslint/prefer-at": "error",
       // Security
       "no-eval": "error",
       "no-script-url": "error",
