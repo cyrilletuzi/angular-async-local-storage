@@ -962,7 +962,7 @@ function tests(description: string, localStorageServiceFactory: () => StorageMap
 
         await firstValueFrom(storage.set(key, { name: "test" }));
 
-        const result = await firstValueFrom(storage.get<{ name: string }>(key, schema));
+        const result = await firstValueFrom(storage.get<{ name: string; }>(key, schema));
 
         /* Changing the result must not change the stored value */
         if (result) {
@@ -1730,7 +1730,7 @@ function tests(description: string, localStorageServiceFactory: () => StorageMap
       it("number", () => new Promise((done) => {
 
         const value = 1.5;
- 
+
         storage.set(key, value).pipe(
           mergeMap(() => storage.get(key)),
           map((result) => z.optional(z.number()).parse(result)),
@@ -1883,7 +1883,7 @@ function tests(description: string, localStorageServiceFactory: () => StorageMap
 
         firstValueFrom(storage.set(key, value, schema))
           .then(() => firstValueFrom(storage.get(key, schema)))
-          .then((result: string | undefined) => {
+          .then((result) => {
             expect(result).toBe(value);
             done();
           })
