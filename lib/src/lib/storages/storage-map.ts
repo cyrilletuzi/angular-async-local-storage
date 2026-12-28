@@ -419,9 +419,7 @@ export class StorageMap {
 
     const notifier = this.#notifiers.get(key);
 
-    if (notifier) {
-      notifier.next(value);
-    }
+    notifier?.next(value);
 
   }
 

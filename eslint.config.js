@@ -104,7 +104,9 @@ module.exports = defineConfig(
       "@typescript-eslint/no-unsafe-operand": "error",
       "@typescript-eslint/no-unsafe-return": "error",
       "@typescript-eslint/prefer-for-of": "error",
-      "@typescript-eslint/prefer-optional-chain": "error",
+      "@typescript-eslint/prefer-optional-chain": ["error", {
+        checkIfStatements: true
+      }],
       "@typescript-eslint/restrict-template-expressions": ["error", {
         allow: [],
         allowAny: false,
