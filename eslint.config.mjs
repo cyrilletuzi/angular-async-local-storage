@@ -1,11 +1,11 @@
 // @ts-check
-const eslint = require("@eslint/js");
-const { defineConfig } = require("eslint/config");
-const tseslint = require("typescript-eslint");
-const angulareslint = require("angular-eslint");
-const angularModern = require("eslint-plugin-angular-modern");
+import eslint from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
+import angulareslint from "angular-eslint";
+import angularModern from "eslint-plugin-angular-modern";
 
-module.exports = defineConfig(
+export default defineConfig(
   {
     linterOptions: {
       reportUnusedDisableDirectives: "error",
@@ -17,7 +17,7 @@ module.exports = defineConfig(
     languageOptions: {
       parserOptions: {
         projectService: true,
-        tsconfigRootDir: __dirname,
+        tsconfigRootDir: import.meta.dirname,
       },
     },
     extends: [
@@ -232,7 +232,7 @@ module.exports = defineConfig(
     },
   },
   {
-    files: ["**/*.js"],
+    files: ["**/*.js", "**/*.mjs"],
     ...tseslint.configs.disableTypeChecked,
   },
 );
