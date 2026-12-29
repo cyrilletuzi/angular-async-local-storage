@@ -105,7 +105,7 @@ module.exports = defineConfig(
       "@typescript-eslint/no-unsafe-return": "error",
       "@typescript-eslint/prefer-for-of": "error",
       "@typescript-eslint/prefer-optional-chain": ["error", {
-        checkIfStatements: true
+        checkIfStatements: true,
       }],
       "@typescript-eslint/restrict-template-expressions": ["error", {
         allow: [],
@@ -136,7 +136,16 @@ module.exports = defineConfig(
       "@typescript-eslint/no-unsafe-unary-minus": "error",
       "@typescript-eslint/no-wrapper-object-types": "error",
       "@typescript-eslint/require-array-sort-compare": "error",
-      "@typescript-eslint/unbound-method": "error",
+      "@typescript-eslint/unbound-method": ["error", {
+        checkImplementations: true,
+      }],
+      "@typescript-eslint/no-unsafe-never": "error",
+      "@typescript-eslint/only-throw-error": ["error", {
+        allowThrowingAny: false,
+        allowThrowingUnknown: false,
+      }],
+      "@typescript-eslint/prefer-promise-reject-errors": "error",
+      "@typescript-eslint/restrict-comparison-operands": "error",
       // Immutability
       "@typescript-eslint/prefer-readonly": "error",
       "@typescript-eslint/prefer-readonly-parameter-types": ["error", {
