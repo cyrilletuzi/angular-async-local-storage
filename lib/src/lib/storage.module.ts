@@ -7,7 +7,7 @@ import { IDB_DB_NAME, IDB_DB_VERSION, IDB_NO_WRAP, IDB_STORE_NAME, LS_PREFIX, ty
  * @ignore
  */
 @NgModule() // eslint-disable-line eslint-plugin-angular-modern/no-ngmodule -- Deliberate for backward compatibility
-export class StorageModule {
+export class StorageModule { // eslint-disable-line @typescript-eslint/no-extraneous-class -- Legacy feature
 
   /**
    * Only useful to provide options, otherwise it does nothing.

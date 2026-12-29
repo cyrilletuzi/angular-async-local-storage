@@ -208,12 +208,6 @@ module.exports = defineConfig(
       "@typescript-eslint/no-empty-object-type": ["error", {
         allowInterfaces: "with-single-extends",
       }],
-      "@typescript-eslint/no-extraneous-class": [
-        "error",
-        {
-          allowWithDecorator: true, // some Angular classes can be empty
-        },
-      ],
       // Avoid empty imports which could cause empty files during build
       "@typescript-eslint/no-import-type-side-effects": "error",
       // Disallow some imports
